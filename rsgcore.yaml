@@ -571,6 +571,11 @@ tasks:
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-contracts
 
+  - action: download_github
+    dest: ./resources/[framework]/rsg-moonshine
+    ref: main
+    src: https://github.com/Rexshack-RedM/rsg-moonshine
+
   # Community Shares
   
   - action: download_github

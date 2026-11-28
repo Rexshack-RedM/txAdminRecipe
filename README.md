@@ -204,6 +204,7 @@ When you add a resource that others depend on, `ensure` it before them. Do not i
 | rsg-goldclaim | Gold claims and rockers |
 | rsg-crafting | XP-based crafting book |
 | rsg-cooking | Cooking stations |
+| rsg-moonshine | Player-placed moonshine stills |
 | rsg-wellpump | Placeable well pumps and water buckets |
 | rsg-deliveries | Wagon delivery contracts |
 
