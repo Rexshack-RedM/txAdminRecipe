@@ -125,14 +125,14 @@ CREATE TABLE IF NOT EXISTS `inventories` (
     `items` LONGTEXT NULL,
     PRIMARY KEY (`identifier`),
     KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `shop_stock` (
     `shop_name` VARCHAR(100) NOT NULL,
     `item_name` VARCHAR(100) NOT NULL,
     `stock` INT NOT NULL DEFAULT 0,
     PRIMARY KEY (`shop_name`, `item_name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `inventory_stash_log` (
     `id` BIGINT NOT NULL AUTO_INCREMENT,
@@ -145,7 +145,7 @@ CREATE TABLE IF NOT EXISTS `inventory_stash_log` (
     `time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `stash_idx` (`stash`, `id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `inventory_drops` (
     `id` VARCHAR(64) NOT NULL,
@@ -153,7 +153,7 @@ CREATE TABLE IF NOT EXISTS `inventory_drops` (
     `items` LONGTEXT NULL,
     `touched` INT NOT NULL,
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `admin_activity_log` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -161,7 +161,7 @@ CREATE TABLE IF NOT EXISTS `admin_activity_log` (
   `online_count` int(11) NOT NULL DEFAULT 0,
   `total_money` decimal(15,2) NOT NULL DEFAULT 0.00,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `admin_chat_messages` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -173,7 +173,7 @@ CREATE TABLE IF NOT EXISTS `admin_chat_messages` (
   `message` varchar(500) NOT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `admin_logs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -189,7 +189,7 @@ CREATE TABLE IF NOT EXISTS `admin_logs` (
   PRIMARY KEY (`id`),
   KEY `category` (`category`),
   KEY `admin_citizenid` (`admin_citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `admin_player_history` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -202,7 +202,7 @@ CREATE TABLE IF NOT EXISTS `admin_player_history` (
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `admin_report_messages` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -215,7 +215,7 @@ CREATE TABLE IF NOT EXISTS `admin_report_messages` (
   PRIMARY KEY (`id`),
   KEY `report_id` (`report_id`),
   CONSTRAINT `admin_report_messages_ibfk_1` FOREIGN KEY (`report_id`) REFERENCES `admin_reports` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `admin_report_nearby_players` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -227,7 +227,7 @@ CREATE TABLE IF NOT EXISTS `admin_report_nearby_players` (
   PRIMARY KEY (`id`),
   KEY `report_id` (`report_id`),
   CONSTRAINT `admin_report_nearby_players_ibfk_1` FOREIGN KEY (`report_id`) REFERENCES `admin_reports` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `admin_reports` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -252,7 +252,7 @@ CREATE TABLE IF NOT EXISTS `admin_reports` (
   `reporter_steam` varchar(50) DEFAULT NULL,
   `severity` varchar(20) DEFAULT 'medium',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `admin_roles` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -265,7 +265,7 @@ CREATE TABLE IF NOT EXISTS `admin_roles` (
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `admin_whitelist` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -279,7 +279,7 @@ CREATE TABLE IF NOT EXISTS `admin_whitelist` (
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `adminmenu_blips` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -292,7 +292,7 @@ CREATE TABLE IF NOT EXISTS `adminmenu_blips` (
   `created_by` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `adminmenu_custom_items` (
   `name` varchar(64) NOT NULL,
@@ -304,13 +304,13 @@ CREATE TABLE IF NOT EXISTS `adminmenu_custom_items` (
   `created_by` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `adminmenu_settings` (
   `setting_key` varchar(64) NOT NULL,
   `setting_value` text DEFAULT NULL,
   PRIMARY KEY (`setting_key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `adminmenu_teleports` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -324,7 +324,7 @@ CREATE TABLE IF NOT EXISTS `adminmenu_teleports` (
   `created_by` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `favorites_animations` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -332,7 +332,7 @@ CREATE TABLE IF NOT EXISTS `favorites_animations` (
   `favorites` longtext NOT NULL DEFAULT ('[]'),
   PRIMARY KEY (`id`),
   UNIQUE KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `hunting_weekly` (
   `citizenid` varchar(50) NOT NULL,
@@ -341,7 +341,7 @@ CREATE TABLE IF NOT EXISTS `hunting_weekly` (
   `xp` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`citizenid`,`week`),
   KEY `week_xp` (`week`,`xp`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `hunting_weekly_rewards` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -352,13 +352,13 @@ CREATE TABLE IF NOT EXISTS `hunting_weekly_rewards` (
   `claimed` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   UNIQUE KEY `cid_week` (`citizenid`,`week`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `hunting_weekly_state` (
   `key` varchar(50) NOT NULL,
   `value` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `hunting_journal` (
   `citizenid` varchar(50) NOT NULL,
@@ -368,7 +368,7 @@ CREATE TABLE IF NOT EXISTS `hunting_journal` (
   `sold` int(11) NOT NULL DEFAULT 0,
   `best_sale` decimal(10,2) NOT NULL DEFAULT 0.00,
   PRIMARY KEY (`citizenid`,`model`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `hunting_contracts` (
   `citizenid` varchar(50) NOT NULL,
@@ -382,7 +382,7 @@ CREATE TABLE IF NOT EXISTS `hunting_contracts` (
   `status` varchar(10) NOT NULL DEFAULT 'active',
   `claimed_at` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `management_funds` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -392,7 +392,7 @@ CREATE TABLE IF NOT EXISTS `management_funds` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `job_name` (`job_name`),
   KEY `type` (`type`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `management_funds` (`id`, `job_name`, `amount`, `type`) VALUES
 	(1, 'vallaw', 0, 'boss'),
@@ -416,7 +416,7 @@ CREATE TABLE IF NOT EXISTS `mdt_audit_logs` (
   KEY `idx_action` (`action`),
   KEY `idx_performed_by` (`performed_by`),
   KEY `idx_created_at` (`created_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_bolos` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -428,7 +428,7 @@ CREATE TABLE IF NOT EXISTS `mdt_bolos` (
   `created_at` datetime DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   KEY `idx_title` (`title`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_charge_attachments` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -443,7 +443,7 @@ CREATE TABLE IF NOT EXISTS `mdt_charge_attachments` (
   KEY `idx_report_id` (`report_id`),
   CONSTRAINT `mdt_charge_attachments_ibfk_1` FOREIGN KEY (`charge_id`) REFERENCES `mdt_issued_charges` (`id`) ON DELETE CASCADE,
   CONSTRAINT `mdt_charge_attachments_ibfk_2` FOREIGN KEY (`report_id`) REFERENCES `mdt_reports` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_charge_templates` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -459,7 +459,7 @@ CREATE TABLE IF NOT EXISTS `mdt_charge_templates` (
   PRIMARY KEY (`id`),
   KEY `idx_category` (`category`),
   KEY `idx_name` (`name`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `mdt_charge_templates` (`id`, `name`, `description`, `fine`, `jailtime`, `category`, `created_by`, `created_by_name`, `created_at`, `updated_at`) VALUES
 	(1, 'Assault', 'Physical assault on another person', 50, 2, 'felony', NULL, NULL, '2026-10-10 18:26:58', '2026-10-10 18:26:58'),
@@ -485,7 +485,7 @@ CREATE TABLE IF NOT EXISTS `mdt_citizen_profiles` (
   `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_fines` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -504,7 +504,7 @@ CREATE TABLE IF NOT EXISTS `mdt_fines` (
   KEY `idx_citizenid` (`citizenid`),
   KEY `idx_status` (`status`),
   KEY `idx_due_date` (`due_date`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_issued_charges` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -528,7 +528,7 @@ CREATE TABLE IF NOT EXISTS `mdt_issued_charges` (
   KEY `idx_is_served` (`is_served`),
   KEY `charge_template_id` (`charge_template_id`),
   CONSTRAINT `mdt_issued_charges_ibfk_1` FOREIGN KEY (`charge_template_id`) REFERENCES `mdt_charge_templates` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_records` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -544,7 +544,7 @@ CREATE TABLE IF NOT EXISTS `mdt_records` (
   PRIMARY KEY (`id`),
   KEY `idx_citizenid` (`citizenid`),
   KEY `idx_name` (`name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_report_comments` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -556,7 +556,7 @@ CREATE TABLE IF NOT EXISTS `mdt_report_comments` (
   PRIMARY KEY (`id`),
   KEY `idx_report_id` (`report_id`),
   CONSTRAINT `mdt_report_comments_ibfk_1` FOREIGN KEY (`report_id`) REFERENCES `mdt_reports` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_reports` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -572,7 +572,7 @@ CREATE TABLE IF NOT EXISTS `mdt_reports` (
   PRIMARY KEY (`id`),
   KEY `idx_type` (`type`),
   KEY `idx_officer` (`officer`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_roles` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -582,7 +582,7 @@ CREATE TABLE IF NOT EXISTS `mdt_roles` (
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `name` (`name`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `mdt_roles` (`id`, `name`, `label`, `permissions`, `created_at`) VALUES
 	(1, 'admin', 'Administrator', '{"canCreateRecords": true, "canDeleteRecords": true, "canManageWarrants": true, "isAdmin": true}', '2026-10-10 18:26:58'),
@@ -599,7 +599,7 @@ CREATE TABLE IF NOT EXISTS `mdt_staff` (
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `mdt_warrants` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -614,7 +614,7 @@ CREATE TABLE IF NOT EXISTS `mdt_warrants` (
   PRIMARY KEY (`id`),
   KEY `idx_citizenid` (`citizenid`),
   KEY `idx_status` (`status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_ammo` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -668,7 +668,7 @@ CREATE TABLE IF NOT EXISTS `player_ammo` (
   `ammo_hatchet_cleaver` int(3) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY `citizenid` (`citizenid`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_backpack` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -680,7 +680,7 @@ CREATE TABLE IF NOT EXISTS `player_backpack` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `serial` (`serial`),
   KEY `owner` (`owner`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_birds` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -691,7 +691,7 @@ CREATE TABLE IF NOT EXISTS `player_birds` (
   `xp` int(11) NOT NULL DEFAULT 0,
   `price` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_dogs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -702,7 +702,7 @@ CREATE TABLE IF NOT EXISTS `player_dogs` (
   `xp` int(11) NOT NULL DEFAULT 0,
   `price` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_goldrockers` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -717,14 +717,14 @@ CREATE TABLE IF NOT EXISTS `player_goldrockers` (
   `water` int(3) NOT NULL DEFAULT 0,
   `quality` int(3) NOT NULL DEFAULT 100,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_playtime` (
   `citizenid` varchar(50) NOT NULL,
   `minutes` int(11) NOT NULL DEFAULT 0,
   `last_seen` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_samples` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -735,7 +735,7 @@ CREATE TABLE IF NOT EXISTS `player_samples` (
   UNIQUE KEY `idx_citizenid_sampleid` (`citizenid`,`sample_id`),
   KEY `idx_citizenid` (`citizenid`),
   KEY `idx_sample_id` (`sample_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_selected_pets` (
   `identifier` varchar(50) NOT NULL,
@@ -743,7 +743,7 @@ CREATE TABLE IF NOT EXISTS `player_selected_pets` (
   `selected_dog` int(11) DEFAULT NULL,
   `selected_bird` int(11) DEFAULT NULL,
   UNIQUE KEY `uc_player` (`identifier`,`charid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_wagons` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -761,7 +761,7 @@ CREATE TABLE IF NOT EXISTS `player_wagons` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_weapons` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -774,7 +774,7 @@ CREATE TABLE IF NOT EXISTS `player_weapons` (
   `customname` varchar(32) NULL DEFAULT NULL,
   `engraving` varchar(64) NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_weapons_custom` (
   `gunsiteid` varchar(20) NOT NULL,
@@ -783,7 +783,7 @@ CREATE TABLE IF NOT EXISTS `player_weapons_custom` (
   `item` varchar(50) NOT NULL,
   `propdata` longtext NOT NULL,
   PRIMARY KEY (`gunsiteid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `player_weapons_presets` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -793,7 +793,7 @@ CREATE TABLE IF NOT EXISTS `player_weapons_presets` (
   `components` varchar(4096) NOT NULL DEFAULT '{}',
   PRIMARY KEY (`id`),
   KEY `idx_citizen_weapon` (`citizenid`, `weapon`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `playeroutfit` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -803,7 +803,7 @@ CREATE TABLE IF NOT EXISTS `playeroutfit` (
   `is_default` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`) USING BTREE,
   KEY `citizen_default` (`citizenid`, `is_default`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `playerskins` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -812,7 +812,7 @@ CREATE TABLE IF NOT EXISTS `playerskins` (
   `clothes` longtext NOT NULL,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY `uq_playerskins_citizenid` (`citizenid`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- rsg-character 3.4.0: extra character slots per license
 CREATE TABLE IF NOT EXISTS `playerslots` (
@@ -894,7 +894,7 @@ CREATE TABLE IF NOT EXISTS `railroad_trains` (
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     INDEX `idx_citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `railroad_companies` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -907,7 +907,7 @@ CREATE TABLE IF NOT EXISTS `railroad_companies` (
     `joined_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE INDEX `idx_citizen_company` (`citizenid`, `company_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `railroad_rewards` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -916,7 +916,7 @@ CREATE TABLE IF NOT EXISTS `railroad_rewards` (
     `claimed_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE INDEX `idx_citizen_reward` (`citizenid`, `reward_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `railroad_companies_owned` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -930,7 +930,7 @@ CREATE TABLE IF NOT EXISTS `railroad_companies_owned` (
     PRIMARY KEY (`id`),
     UNIQUE INDEX `idx_company` (`company_id`),
     INDEX `idx_owner` (`owner_citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `railroad_employees` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -949,7 +949,7 @@ CREATE TABLE IF NOT EXISTS `railroad_employees` (
     UNIQUE INDEX `idx_company_citizen` (`company_id`, `citizenid`),
     INDEX `idx_citizenid` (`citizenid`),
     INDEX `idx_status` (`status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `railroad_company_upgrades` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -961,7 +961,7 @@ CREATE TABLE IF NOT EXISTS `railroad_company_upgrades` (
     `upgrade_durability` INT(11) NOT NULL DEFAULT 0,
     PRIMARY KEY (`id`),
     UNIQUE INDEX `idx_company_model` (`company_id`, `train_model`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `railroad_company_supplies` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -970,7 +970,7 @@ CREATE TABLE IF NOT EXISTS `railroad_company_supplies` (
     `quantity` INT(11) NOT NULL DEFAULT 0,
     PRIMARY KEY (`id`),
     UNIQUE INDEX `idx_company_item` (`company_id`, `item_name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_auction_bids` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -983,7 +983,7 @@ CREATE TABLE IF NOT EXISTS `rsg_auction_bids` (
   PRIMARY KEY (`id`),
   KEY `idx_auction` (`auction_id`),
   CONSTRAINT `fk_auction_bids_auction` FOREIGN KEY (`auction_id`) REFERENCES `rsg_auctions` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_auction_collections` (
   `id` varchar(100) NOT NULL,
@@ -998,7 +998,7 @@ CREATE TABLE IF NOT EXISTS `rsg_auction_collections` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   KEY `idx_citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_auction_payouts` (
   `citizenid` varchar(50) NOT NULL,
@@ -1006,7 +1006,7 @@ CREATE TABLE IF NOT EXISTS `rsg_auction_payouts` (
   `reason` varchar(100) DEFAULT NULL,
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_auctions` (
   `id` varchar(50) NOT NULL,
@@ -1037,7 +1037,7 @@ CREATE TABLE IF NOT EXISTS `rsg_auctions` (
   PRIMARY KEY (`id`),
   KEY `idx_status` (`status`),
   KEY `idx_owner` (`owner_citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_bank_accounts` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -1047,7 +1047,7 @@ CREATE TABLE IF NOT EXISTS `rsg_bank_accounts` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE KEY `citizen_bank` (`citizenid`, `bank`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_bank_transactions` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -1060,19 +1060,19 @@ CREATE TABLE IF NOT EXISTS `rsg_bank_transactions` (
     PRIMARY KEY (`id`),
     KEY `citizen_bank_idx` (`citizenid`, `bank`),
     KEY `created_idx` (`created_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_bank_home` (
     `citizenid` VARCHAR(50) NOT NULL,
     `bank` VARCHAR(50) NOT NULL,
     PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_bank_meta` (
     `k` VARCHAR(50) NOT NULL,
     `v` VARCHAR(255) DEFAULT NULL,
     PRIMARY KEY (`k`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_bank_loans` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -1085,7 +1085,7 @@ CREATE TABLE IF NOT EXISTS `rsg_bank_loans` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE KEY `citizen_bank` (`citizenid`, `bank`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_bank_lockboxes` (
     `citizenid` VARCHAR(50) NOT NULL,
@@ -1095,7 +1095,7 @@ CREATE TABLE IF NOT EXISTS `rsg_bank_lockboxes` (
     `rent_until` TIMESTAMP NULL DEFAULT NULL,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`citizenid`, `bank`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_bank_lockbox_items` (
     `citizenid` VARCHAR(50) NOT NULL,
@@ -1103,14 +1103,14 @@ CREATE TABLE IF NOT EXISTS `rsg_bank_lockbox_items` (
     `item` VARCHAR(100) NOT NULL,
     `amount` INT(11) NOT NULL DEFAULT 0,
     PRIMARY KEY (`citizenid`, `bank`, `item`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_bank_credit` (
     `citizenid` VARCHAR(50) NOT NULL,
     `score` INT(11) NOT NULL,
     `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_bank_business_members` (
     `org` VARCHAR(80) NOT NULL,
@@ -1119,7 +1119,7 @@ CREATE TABLE IF NOT EXISTS `rsg_bank_business_members` (
     `added_by` VARCHAR(50) DEFAULT NULL,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`org`, `citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_beehives` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1139,7 +1139,7 @@ CREATE TABLE IF NOT EXISTS `rsg_beehives` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   KEY `idx_citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_boats_models` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1153,7 +1153,7 @@ CREATE TABLE IF NOT EXISTS `rsg_boats_models` (
   `rent_price` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   UNIQUE KEY `model` (`model`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `rsg_boats_models` (`id`, `model`, `label`, `description`, `price`, `enabled`, `slots`, `weight`, `rent_price`) VALUES
 	(1, 'rowboat', 'Rowboat', 'A sturdy wooden rowboat for rivers and bayous.', 75, 1, 10, 50000, 10);
@@ -1169,13 +1169,13 @@ CREATE TABLE IF NOT EXISTS `rsg_boats_owned` (
   `upgrades` text DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_boats_settings` (
   `k` varchar(64) NOT NULL,
   `v` longtext NOT NULL,
   PRIMARY KEY (`k`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_boats_yards` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1185,7 +1185,7 @@ CREATE TABLE IF NOT EXISTS `rsg_boats_yards` (
   `dock` varchar(255) DEFAULT NULL,
   `models` text DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `rsg_boats_yards` (`id`, `name`, `coords`, `spawn`, `dock`, `models`) VALUES
 	(1, 'Saint Denis Boat Yard', '{"y":-1778.010009765625,"x":886.6599731445313,"w":283.2699890136719,"z":42.13999938964844}', NULL, NULL, NULL);
@@ -1198,14 +1198,7 @@ CREATE TABLE IF NOT EXISTS `rsg_bountyhunter` (
   `dead` int(11) NOT NULL DEFAULT 0,
   `earned` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE IF NOT EXISTS `rsg_chat_channels` (
-  `id` varchar(32) NOT NULL,
-  `data` longtext NOT NULL,
-  `sort` int(11) NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `rsg_chat_channels` (`id`, `data`, `sort`) VALUES
 	('local', '{"gangs":[],"enabled":true,"permission":"","requireDuty":false,"distance":20,"maxLength":256,"color":"#ffffff","id":"local","command":"l","jobs":[],"label":"Local","range":"local","showPrefix":false,"prefix":"Local"}', 2),
@@ -1231,7 +1224,7 @@ CREATE TABLE IF NOT EXISTS `rsg_cooking_stations` (
   `last_used` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_doorlocks` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1249,19 +1242,19 @@ CREATE TABLE IF NOT EXISTS `rsg_doorlocks` (
   `open_from` tinyint(4) DEFAULT NULL,
   `open_to` tinyint(4) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_drugs_labs` (
   `citizenid` varchar(50) NOT NULL,
   `data` longtext NOT NULL,
   PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_drugs_state` (
   `key` varchar(50) NOT NULL,
   `value` longtext NOT NULL,
   PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_farming_plants` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -1278,7 +1271,7 @@ CREATE TABLE IF NOT EXISTS `rsg_farming_plants` (
     `planted_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_farming_props` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -1288,7 +1281,7 @@ CREATE TABLE IF NOT EXISTS `rsg_farming_props` (
     `pump_id` INT(11) NOT NULL DEFAULT 0,
     PRIMARY KEY (`id`),
     KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_farming_soil` (
     `cell_x` INT(11) NOT NULL,
@@ -1297,7 +1290,7 @@ CREATE TABLE IF NOT EXISTS `rsg_farming_soil` (
     `fatigue` FLOAT NOT NULL DEFAULT 0,
     `updated` INT(11) NOT NULL DEFAULT 0,
     PRIMARY KEY (`cell_x`, `cell_y`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_housing` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1315,7 +1308,7 @@ CREATE TABLE IF NOT EXISTS `rsg_housing` (
   UNIQUE KEY `uniq_houseid` (`houseid`),
   KEY `idx_rented` (`rented`),
   KEY `idx_citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- `rent` is the monthly rent in $
 INSERT IGNORE INTO `rsg_housing` (`id`, `region`, `houseid`, `rent`) VALUES
@@ -1382,7 +1375,7 @@ CREATE TABLE IF NOT EXISTS `rsg_housekeys` (
   KEY `idx_citizenid` (`citizenid`),
   KEY `idx_houseid` (`houseid`),
   KEY `idx_house_citizen` (`houseid`,`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_housing_props` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1396,7 +1389,7 @@ CREATE TABLE IF NOT EXISTS `rsg_housing_props` (
   `rz` double NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `idx_houseid` (`houseid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_housing_retrieval` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1405,7 +1398,7 @@ CREATE TABLE IF NOT EXISTS `rsg_housing_retrieval` (
   `expires` datetime NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uniq_house_citizen` (`houseid`,`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_imaps` (
   `hash` int(11) NOT NULL,
@@ -1415,7 +1408,7 @@ CREATE TABLE IF NOT EXISTS `rsg_imaps` (
   `updated_by` varchar(64) DEFAULT NULL,
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`hash`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_legendary_cooldowns` (
   `citizenid` varchar(50) NOT NULL,
@@ -1423,14 +1416,14 @@ CREATE TABLE IF NOT EXISTS `rsg_legendary_cooldowns` (
   `last_hunt` timestamp NOT NULL DEFAULT current_timestamp(),
   `notified` tinyint(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`citizenid`,`animal`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_legendary_hunts` (
   `citizenid` varchar(50) NOT NULL,
   `data` longtext NOT NULL,
   `expires` int(11) NOT NULL,
   PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_legendary_trophies` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1443,13 +1436,13 @@ CREATE TABLE IF NOT EXISTS `rsg_legendary_trophies` (
   PRIMARY KEY (`id`),
   KEY `idx_animal` (`animal`),
   KEY `idx_citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_lottery_config` (
   `setting` varchar(64) NOT NULL,
   `value` text NOT NULL,
   PRIMARY KEY (`setting`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `rsg_lottery_config` (`setting`, `value`) VALUES
 	('current_jackpot', '100');
@@ -1465,7 +1458,7 @@ CREATE TABLE IF NOT EXISTS `rsg_lottery_draws` (
   `winner_name` varchar(128) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `draw_date` (`draw_date`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_lottery_tickets` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1477,7 +1470,7 @@ CREATE TABLE IF NOT EXISTS `rsg_lottery_tickets` (
   PRIMARY KEY (`id`),
   KEY `idx_citizen_draw` (`citizenid`,`draw_date`),
   KEY `idx_draw` (`draw_date`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_lottery_winners` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1490,7 +1483,7 @@ CREATE TABLE IF NOT EXISTS `rsg_lottery_winners` (
   `collected` tinyint(4) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `idx_citizen_collected` (`citizenid`,`collected`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_loyalty` (
   `id` INT NOT NULL AUTO_INCREMENT,
@@ -1505,7 +1498,7 @@ CREATE TABLE IF NOT EXISTS `rsg_loyalty` (
   UNIQUE KEY `citizenid` (`citizenid`),
   KEY `loyalty_points_idx` (`loyalty_points`),
   KEY `lifetime_points_idx` (`lifetime_points`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_loyalty_history` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
@@ -1517,7 +1510,7 @@ CREATE TABLE IF NOT EXISTS `rsg_loyalty_history` (
   PRIMARY KEY (`id`),
   KEY `citizen_idx` (`citizenid`, `id`),
   KEY `created_idx` (`created`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_loyalty_redemptions` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
@@ -1527,7 +1520,7 @@ CREATE TABLE IF NOT EXISTS `rsg_loyalty_redemptions` (
   PRIMARY KEY (`id`),
   KEY `reward_idx` (`reward_id`, `created`),
   KEY `citizen_reward_idx` (`citizenid`, `reward_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_lumberjack_trees` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
@@ -1548,7 +1541,7 @@ CREATE TABLE IF NOT EXISTS `rsg_lumberjack_trees` (
   KEY `idx_stage` (`stage`),
   KEY `idx_state` (`state`),
   KEY `idx_owner` (`owner_citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_mining` (
   `mine` varchar(50) NOT NULL,
@@ -1558,7 +1551,7 @@ CREATE TABLE IF NOT EXISTS `rsg_mining` (
   `supplies` longtext DEFAULT NULL,
   `storage` longtext DEFAULT NULL,
   PRIMARY KEY (`mine`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_mining_workers` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1570,7 +1563,7 @@ CREATE TABLE IF NOT EXISTS `rsg_mining_workers` (
   `pickaxe` int(11) NOT NULL DEFAULT 0,
   `status` varchar(50) NOT NULL DEFAULT 'idle',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_noticeboard_boards` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1582,7 +1575,7 @@ CREATE TABLE IF NOT EXISTS `rsg_noticeboard_boards` (
   `created_by` varchar(64) DEFAULT NULL,
   `created_at` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_noticeboard_notices` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -1606,7 +1599,7 @@ CREATE TABLE IF NOT EXISTS `rsg_noticeboard_notices` (
     KEY `idx_citizenid` (`citizenid`),
     KEY `idx_expires` (`expires_at`),
     KEY `idx_town` (`town`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_noticeboard_reports` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -1617,14 +1610,14 @@ CREATE TABLE IF NOT EXISTS `rsg_noticeboard_reports` (
     PRIMARY KEY (`id`),
     UNIQUE KEY `uq_notice_reporter` (`notice_id`, `reporter`),
     KEY `idx_reporter` (`reporter`, `created_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_noticeboard_reminders` (
     `notice_id` INT NOT NULL,
     `citizenid` VARCHAR(64) NOT NULL,
     PRIMARY KEY (`notice_id`, `citizenid`),
     KEY `idx_citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_noticeboard_bans` (
     `citizenid` VARCHAR(64) NOT NULL,
@@ -1634,7 +1627,7 @@ CREATE TABLE IF NOT EXISTS `rsg_noticeboard_bans` (
     `created_at` INT NOT NULL,
     `expires_at` INT NOT NULL,
     PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_radio_private` (
   `freq` varchar(16) NOT NULL,
@@ -1645,7 +1638,7 @@ CREATE TABLE IF NOT EXISTS `rsg_radio_private` (
   `last_used` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`freq`),
   KEY `owner` (`owner`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_ranch_animals` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1679,7 +1672,7 @@ CREATE TABLE IF NOT EXISTS `rsg_ranch_animals` (
   KEY `idx_gender` (`gender`),
   KEY `idx_breeding_ready` (`breeding_ready_time`),
   KEY `idx_mother_id` (`mother_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_ranch_chickencoops` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1699,7 +1692,7 @@ CREATE TABLE IF NOT EXISTS `rsg_ranch_chickencoops` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `unique_coopid` (`coopid`),
   KEY `idx_ranchid` (`ranchid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_ranch_custom` (
   `ranchid` varchar(50) NOT NULL,
@@ -1719,7 +1712,7 @@ CREATE TABLE IF NOT EXISTS `rsg_ranch_custom` (
   `created_by` varchar(50) DEFAULT NULL,
   `created_at` int(10) unsigned DEFAULT NULL,
   PRIMARY KEY (`ranchid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_ranch_feedtroughs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1735,7 +1728,7 @@ CREATE TABLE IF NOT EXISTS `rsg_ranch_feedtroughs` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `unique_feedtroughid` (`feedtroughid`),
   KEY `idx_ranchid` (`ranchid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_ranch_orders` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1751,7 +1744,7 @@ CREATE TABLE IF NOT EXISTS `rsg_ranch_orders` (
   UNIQUE KEY `unique_orderid` (`orderid`),
   KEY `idx_ranchid` (`ranchid`),
   KEY `idx_ready_at` (`ready_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_ranch_owners` (
   `ranchid` varchar(50) NOT NULL,
@@ -1759,7 +1752,7 @@ CREATE TABLE IF NOT EXISTS `rsg_ranch_owners` (
   `purchased_at` int(10) unsigned NOT NULL,
   PRIMARY KEY (`ranchid`),
   KEY `idx_citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_ranch_settings` (
   `ranchid` varchar(50) NOT NULL,
@@ -1770,7 +1763,7 @@ CREATE TABLE IF NOT EXISTS `rsg_ranch_settings` (
   `updated_by` varchar(50) DEFAULT NULL,
   `updated_at` int(10) unsigned DEFAULT NULL,
   PRIMARY KEY (`ranchid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_ranch_storages` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1786,7 +1779,7 @@ CREATE TABLE IF NOT EXISTS `rsg_ranch_storages` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `unique_storageid` (`storageid`),
   KEY `idx_ranchid` (`ranchid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_ranch_watertroughs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1802,7 +1795,7 @@ CREATE TABLE IF NOT EXISTS `rsg_ranch_watertroughs` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `unique_watertroughid` (`watertroughid`),
   KEY `idx_ranchid` (`ranchid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_roulette_tables` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1814,7 +1807,7 @@ CREATE TABLE IF NOT EXISTS `rsg_roulette_tables` (
   `placed_by` varchar(50) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_shops_blips` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1827,7 +1820,7 @@ CREATE TABLE IF NOT EXISTS `rsg_shops_blips` (
   `associated_npc_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_assoc_npc` (`associated_npc_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_shops_items` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1839,7 +1832,7 @@ CREATE TABLE IF NOT EXISTS `rsg_shops_items` (
   PRIMARY KEY (`id`),
   KEY `idx_npc_id` (`npc_id`),
   KEY `idx_item_name` (`item_name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_shops_ledger` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1852,7 +1845,7 @@ CREATE TABLE IF NOT EXISTS `rsg_shops_ledger` (
   `who` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_ledger_npc` (`npc_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_shops_npcs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1878,7 +1871,7 @@ CREATE TABLE IF NOT EXISTS `rsg_shops_npcs` (
   PRIMARY KEY (`id`),
   KEY `idx_shop_name` (`shop_name`),
   KEY `idx_owner` (`owner_citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_shops_presets` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1887,7 +1880,7 @@ CREATE TABLE IF NOT EXISTS `rsg_shops_presets` (
   `value` varchar(100) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_kind_value` (`kind`,`value`)
-) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `rsg_shops_presets` (`id`, `kind`, `label`, `value`) VALUES
 	(1, 'model', 'cfg_model_tumbleweed_store', 'u_f_m_tumgeneralstoreowner_01'),
@@ -1933,14 +1926,14 @@ CREATE TABLE IF NOT EXISTS `rsg_shops_staff` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_store_staff` (`npc_id`,`citizenid`),
   KEY `idx_staff_cid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_shops_settings` (
   `setting_key` varchar(64) NOT NULL,
   `setting_value` text NOT NULL,
   `updated_at` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`setting_key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_shops_audit` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -1951,13 +1944,13 @@ CREATE TABLE IF NOT EXISTS `rsg_shops_audit` (
   `npc_id` int(11) DEFAULT NULL,
   `detail` varchar(250) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_smelting_state` (
   `id` tinyint(3) unsigned NOT NULL,
   `data` longtext NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `rsg_smelting_state` (`id`, `data`) VALUES
 	(1, '{"live":[],"owed":[]}');
@@ -2000,7 +1993,7 @@ CREATE TABLE IF NOT EXISTS `rsg_stables_horses` (
   PRIMARY KEY (`id`),
   KEY `citizenid` (`citizenid`),
   KEY `stable` (`stable`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_stables_breeding` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -2014,7 +2007,7 @@ CREATE TABLE IF NOT EXISTS `rsg_stables_breeding` (
   PRIMARY KEY (`id`),
   KEY `citizenid` (`citizenid`),
   KEY `stable` (`stable`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_stables_races` (
   `citizenid` VARCHAR(50) NOT NULL,
@@ -2025,7 +2018,7 @@ CREATE TABLE IF NOT EXISTS `rsg_stables_races` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`citizenid`, `race`),
   KEY `race_best` (`race`, `best_ms`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_stables_history` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -2037,7 +2030,7 @@ CREATE TABLE IF NOT EXISTS `rsg_stables_history` (
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `horse_id` (`horse_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_stables_race_weekly` (
   `citizenid` VARCHAR(50) NOT NULL,
@@ -2046,7 +2039,7 @@ CREATE TABLE IF NOT EXISTS `rsg_stables_race_weekly` (
   `best_ms` INT(11) NOT NULL,
   PRIMARY KEY (`citizenid`, `race`, `week`),
   KEY `week_race` (`week`, `race`, `best_ms`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_stables_prizes` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -2056,13 +2049,13 @@ CREATE TABLE IF NOT EXISTS `rsg_stables_prizes` (
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_stables_meta` (
   `k` VARCHAR(50) NOT NULL,
   `v` VARCHAR(100) NOT NULL,
   PRIMARY KEY (`k`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_telegrams` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -2084,7 +2077,7 @@ CREATE TABLE IF NOT EXISTS `rsg_telegrams` (
     INDEX `idx_citizenid` (`citizenid`),
     INDEX `idx_sender` (`sender_citizenid`),
     INDEX `idx_inbox` (`citizenid`, `sent_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_telegram_contacts` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -2095,7 +2088,7 @@ CREATE TABLE IF NOT EXISTS `rsg_telegram_contacts` (
     `added_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE KEY `uniq_contact` (`citizenid`, `contact_citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_telegram_blocks` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -2106,13 +2099,13 @@ CREATE TABLE IF NOT EXISTS `rsg_telegram_blocks` (
     `anonymous` TINYINT(1) NOT NULL DEFAULT 0,
     PRIMARY KEY (`id`),
     UNIQUE KEY `uniq_block` (`citizenid`, `blocked_citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_telegram_settings` (
     `citizenid` VARCHAR(50) NOT NULL,
     `unlisted` TINYINT(1) NOT NULL DEFAULT 0,
     PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_telegram_mailboxes` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -2124,7 +2117,7 @@ CREATE TABLE IF NOT EXISTS `rsg_telegram_mailboxes` (
     `created_by` VARCHAR(50) NULL DEFAULT NULL,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_telephones` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -2144,7 +2137,7 @@ CREATE TABLE IF NOT EXISTS `rsg_telephones` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `number` (`number`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_trader` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -2156,7 +2149,7 @@ CREATE TABLE IF NOT EXISTS `rsg_trader` (
   `baseprice` decimal(11,2) NOT NULL DEFAULT 0.00,
   PRIMARY KEY (`id`),
   UNIQUE KEY `trader_item` (`traderid`,`item`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_trader_npcs` (
   `traderid` varchar(50) NOT NULL,
@@ -2168,7 +2161,7 @@ CREATE TABLE IF NOT EXISTS `rsg_trader_npcs` (
   `heading` float NOT NULL DEFAULT 0,
   `showblip` tinyint(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`traderid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_trapdoors` (
   `door_id` varchar(64) NOT NULL,
@@ -2176,13 +2169,13 @@ CREATE TABLE IF NOT EXISTS `rsg_trapdoors` (
   `owner` varchar(50) NOT NULL,
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`door_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_trapdoors_schema` (
   `id` tinyint(3) unsigned NOT NULL DEFAULT 1,
   `version` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT IGNORE INTO `rsg_trapdoors_schema` (`id`, `version`) VALUES
 	(1, 1);
@@ -2194,31 +2187,31 @@ CREATE TABLE IF NOT EXISTS `rsg_voice_mutes` (
   `expires_at` int(10) unsigned DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`license`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_weather_state` (
   `key` varchar(50) NOT NULL,
   `value` varchar(100) NOT NULL,
   PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_herbalist_state` (
   `key` varchar(50) NOT NULL,
   `value` longtext NOT NULL,
   PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_hud_state` (
   `key` varchar(50) NOT NULL,
   `value` longtext NOT NULL,
   PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_trams_state` (
   `key` varchar(60) NOT NULL,
   `value` varchar(10) NOT NULL,
   PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_fishmonger_stock` (
   `location` varchar(50) NOT NULL,
@@ -2226,7 +2219,7 @@ CREATE TABLE IF NOT EXISTS `rsg_fishmonger_stock` (
   `sold` int(11) NOT NULL DEFAULT 0,
   `updated` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`location`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_fishmonger_orders` (
   `citizenid` varchar(50) NOT NULL,
@@ -2234,21 +2227,21 @@ CREATE TABLE IF NOT EXISTS `rsg_fishmonger_orders` (
   `slot` tinyint(4) NOT NULL,
   `day` varchar(10) NOT NULL,
   PRIMARY KEY (`citizenid`,`location`,`slot`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `zonenotify_discoveries` (
   `citizenid` varchar(50) NOT NULL,
   `zone` varchar(64) NOT NULL,
   `discovered_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`citizenid`,`zone`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `zonenotify_milestones` (
   `citizenid` varchar(50) NOT NULL,
   `milestone` varchar(32) NOT NULL,
   `claimed_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`citizenid`,`milestone`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_queue_vip` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2260,19 +2253,19 @@ CREATE TABLE IF NOT EXISTS `rsg_queue_vip` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE KEY `identifier` (`identifier`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_queue_rewards` (
     `license` VARCHAR(80) NOT NULL,
     `last_claim` DATETIME NOT NULL,
     PRIMARY KEY (`license`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_queue_state` (
   `key` varchar(50) NOT NULL,
   `value` varchar(100) NOT NULL,
   PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_rocks_zones` (
   `id` INT NOT NULL AUTO_INCREMENT,
@@ -2287,7 +2280,7 @@ CREATE TABLE IF NOT EXISTS `rsg_rocks_zones` (
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_enabled` (`enabled`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT INTO `rsg_rocks_zones` (`x`, `y`, `z`, `radius`, `ore_type`, `label`) VALUES
 (2791.4697265625, 1345.1380615234375, 71.91378021240234, 2.0, 'rock', NULL),
@@ -2376,21 +2369,21 @@ CREATE TABLE IF NOT EXISTS `rsg_cards_boxes` (
     PRIMARY KEY (`serial`),
     INDEX `idx_creator` (`creator`),
     INDEX `idx_owner` (`owner`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_cards_collection` (
     `citizenid`   VARCHAR(50) NOT NULL,
     `card`        VARCHAR(50) NOT NULL,
     `obtained_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`citizenid`, `card`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_cards_pickups` (
     `citizenid` VARCHAR(50) NOT NULL,
     `card`      VARCHAR(50) NOT NULL,
     `picked_at` INT UNSIGNED NOT NULL,
     PRIMARY KEY (`citizenid`, `card`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_cards_unclaimed` (
     `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -2399,7 +2392,7 @@ CREATE TABLE IF NOT EXISTS `rsg_cards_unclaimed` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     INDEX `idx_citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_cards_bonuses` (
     `id`           INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -2409,13 +2402,13 @@ CREATE TABLE IF NOT EXISTS `rsg_cards_bonuses` (
     PRIMARY KEY (`id`),
     UNIQUE KEY `uniq_set` (`citizenid`, `set_id`),
     INDEX `idx_set` (`set_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_cards_profiles` (
     `citizenid` VARCHAR(50) NOT NULL,
     `name`      VARCHAR(100) NOT NULL,
     PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_cards_points` (
     `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -2428,7 +2421,7 @@ CREATE TABLE IF NOT EXISTS `rsg_cards_points` (
     `created_by` VARCHAR(50) NOT NULL DEFAULT 'config',
     PRIMARY KEY (`id`),
     INDEX `idx_item` (`item`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- rsg-townhall 3.2.0
 CREATE TABLE IF NOT EXISTS `townhall_locations` (
@@ -2441,7 +2434,7 @@ CREATE TABLE IF NOT EXISTS `townhall_locations` (
     `created_by` VARCHAR(50) NULL,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `townhall_managers` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2452,7 +2445,7 @@ CREATE TABLE IF NOT EXISTS `townhall_managers` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE KEY `uniq_manager` (`citizenid`, `job`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `townhall_postings` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2482,7 +2475,7 @@ CREATE TABLE IF NOT EXISTS `townhall_postings` (
     PRIMARY KEY (`id`),
     KEY `idx_status` (`status`),
     KEY `idx_job` (`job`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `townhall_applications` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2509,7 +2502,7 @@ CREATE TABLE IF NOT EXISTS `townhall_applications` (
     KEY `idx_posting` (`posting_id`),
     KEY `idx_citizen` (`citizenid`),
     KEY `idx_status` (`status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `townhall_resignations` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2518,7 +2511,7 @@ CREATE TABLE IF NOT EXISTS `townhall_resignations` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `idx_citizen_job` (`citizenid`, `job`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `townhall_messages` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2530,7 +2523,7 @@ CREATE TABLE IF NOT EXISTS `townhall_messages` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `idx_application` (`application_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `townhall_templates` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2540,7 +2533,7 @@ CREATE TABLE IF NOT EXISTS `townhall_templates` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `idx_citizen` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `townhall_blacklist` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2553,7 +2546,7 @@ CREATE TABLE IF NOT EXISTS `townhall_blacklist` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE KEY `uniq_block` (`citizenid`, `job`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `townhall_probation` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2571,7 +2564,7 @@ CREATE TABLE IF NOT EXISTS `townhall_probation` (
     KEY `idx_status_ends` (`status`, `ends_at`),
     KEY `idx_citizen` (`citizenid`),
     KEY `idx_job` (`job`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `townhall_invites` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -2590,7 +2583,7 @@ CREATE TABLE IF NOT EXISTS `townhall_invites` (
     PRIMARY KEY (`id`),
     KEY `idx_citizen_status` (`citizenid`, `status`),
     KEY `idx_job_status` (`job`, `status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_factories` (
   `id` INT NOT NULL AUTO_INCREMENT,
@@ -2611,7 +2604,7 @@ CREATE TABLE IF NOT EXISTS `rsg_factories` (
   `settings` LONGTEXT DEFAULT NULL,
   `paid` INT DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_factory_queue` (
   `id` INT NOT NULL AUTO_INCREMENT,
@@ -2625,7 +2618,7 @@ CREATE TABLE IF NOT EXISTS `rsg_factory_queue` (
   PRIMARY KEY (`id`),
   KEY `idx_factory_citizen` (`factory_id`, `citizenid`),
   KEY `idx_finish` (`notified`, `finish_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_factory_log` (
   `id` INT NOT NULL AUTO_INCREMENT,
@@ -2641,20 +2634,20 @@ CREATE TABLE IF NOT EXISTS `rsg_factory_log` (
   PRIMARY KEY (`id`),
   KEY `idx_factory_time` (`factory_id`, `created_at`),
   KEY `idx_factory_citizen_log` (`factory_id`, `citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_treasury` (
     `region` VARCHAR(50) NOT NULL,
     `balance` DECIMAL(14,2) NOT NULL DEFAULT 0.00,
     PRIMARY KEY (`region`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_tax` (
     `region` VARCHAR(50) NOT NULL,
     `category` VARCHAR(50) NOT NULL,
     `rate` DECIMAL(6,4) NOT NULL DEFAULT 0.0000,
     PRIMARY KEY (`region`, `category`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_ledger` (
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -2668,7 +2661,7 @@ CREATE TABLE IF NOT EXISTS `rsg_economy_ledger` (
     PRIMARY KEY (`id`),
     KEY `idx_region_created` (`region`, `created`),
     KEY `idx_created` (`created`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_market` (
     `item` VARCHAR(50) NOT NULL,
@@ -2676,20 +2669,20 @@ CREATE TABLE IF NOT EXISTS `rsg_economy_market` (
     `pressure` DOUBLE NOT NULL DEFAULT 0,
     `updated` INT UNSIGNED NOT NULL,
     PRIMARY KEY (`item`, `region`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_project` (
     `region` VARCHAR(50) NOT NULL,
     `project` VARCHAR(50) NOT NULL,
     `expires` INT UNSIGNED NOT NULL DEFAULT 0,
     PRIMARY KEY (`region`, `project`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_meta` (
     `k` VARCHAR(50) NOT NULL,
     `v` VARCHAR(100) NOT NULL,
     PRIMARY KEY (`k`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_region` (
     `id` VARCHAR(50) NOT NULL,
@@ -2701,7 +2694,7 @@ CREATE TABLE IF NOT EXISTS `rsg_economy_region` (
     `law_job` VARCHAR(50) NULL,
     `officials` TEXT NOT NULL,
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_mayor` (
     `region` VARCHAR(50) NOT NULL,
@@ -2710,14 +2703,14 @@ CREATE TABLE IF NOT EXISTS `rsg_economy_mayor` (
     `since` INT UNSIGNED NOT NULL,
     `term_end` INT UNSIGNED NOT NULL,
     PRIMARY KEY (`region`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_election` (
     `region` VARCHAR(50) NOT NULL,
     `phase` VARCHAR(12) NOT NULL,
     `phase_end` INT UNSIGNED NOT NULL,
     PRIMARY KEY (`region`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_candidate` (
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -2728,7 +2721,7 @@ CREATE TABLE IF NOT EXISTS `rsg_economy_candidate` (
     `registered` INT UNSIGNED NOT NULL,
     PRIMARY KEY (`id`),
     UNIQUE KEY `uq_region_citizen` (`region`, `citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_economy_vote` (
     `region` VARCHAR(50) NOT NULL,
@@ -2738,7 +2731,7 @@ CREATE TABLE IF NOT EXISTS `rsg_economy_vote` (
     `voted` INT UNSIGNED NOT NULL,
     PRIMARY KEY (`region`, `license`),
     KEY `idx_candidate` (`candidate`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_reputation` (
     `citizenid` VARCHAR(50) NOT NULL,
@@ -2746,14 +2739,14 @@ CREATE TABLE IF NOT EXISTS `rsg_reputation` (
     `decayed` INT UNSIGNED NOT NULL DEFAULT 0,
     `updated` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_reputation_standing` (
     `citizenid` VARCHAR(50) NOT NULL,
     `region` VARCHAR(50) NOT NULL,
     `standing` INT NOT NULL DEFAULT 0,
     PRIMARY KEY (`citizenid`, `region`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_skills` (
     `citizenid` VARCHAR(50) NOT NULL,
@@ -2763,7 +2756,7 @@ CREATE TABLE IF NOT EXISTS `rsg_skills` (
     `updated` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`citizenid`, `skill`),
     KEY `skill_xp` (`skill`, `xp`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_skills_weekly` (
     `citizenid` VARCHAR(50) NOT NULL,
@@ -2773,7 +2766,7 @@ CREATE TABLE IF NOT EXISTS `rsg_skills_weekly` (
     `name` VARCHAR(100) NOT NULL DEFAULT '',
     PRIMARY KEY (`citizenid`, `skill`, `week`),
     KEY `week_skill_xp` (`week`, `skill`, `xp`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_gangs` (
   `name` varchar(50) NOT NULL,
@@ -2792,7 +2785,7 @@ CREATE TABLE IF NOT EXISTS `rsg_gangs` (
   `upkeep_missed` int(11) NOT NULL DEFAULT 0,
   `tag` varchar(8) DEFAULT NULL,
   PRIMARY KEY (`name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_gang_members` (
   `citizenid` varchar(50) NOT NULL,
@@ -2803,7 +2796,7 @@ CREATE TABLE IF NOT EXISTS `rsg_gang_members` (
   PRIMARY KEY (`citizenid`),
   KEY `gang_name` (`gang_name`),
   CONSTRAINT `fk_gang_member_gang` FOREIGN KEY (`gang_name`) REFERENCES `rsg_gangs` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_gang_equipment` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -2817,7 +2810,7 @@ CREATE TABLE IF NOT EXISTS `rsg_gang_equipment` (
   PRIMARY KEY (`id`),
   KEY `gang_item` (`gang_name`, `item_id`),
   CONSTRAINT `fk_gang_equipment_gang` FOREIGN KEY (`gang_name`) REFERENCES `rsg_gangs` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_gang_logs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -2830,7 +2823,7 @@ CREATE TABLE IF NOT EXISTS `rsg_gang_logs` (
   PRIMARY KEY (`id`),
   KEY `gang_id` (`gang_name`, `id`),
   CONSTRAINT `fk_gang_log_gang` FOREIGN KEY (`gang_name`) REFERENCES `rsg_gangs` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_gang_territories` (
   `territory_id` varchar(50) NOT NULL,
@@ -2839,7 +2832,7 @@ CREATE TABLE IF NOT EXISTS `rsg_gang_territories` (
   PRIMARY KEY (`territory_id`),
   KEY `gang_name` (`gang_name`),
   CONSTRAINT `fk_gang_territory_gang` FOREIGN KEY (`gang_name`) REFERENCES `rsg_gangs` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_gang_bounties` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -2852,7 +2845,7 @@ CREATE TABLE IF NOT EXISTS `rsg_gang_bounties` (
   PRIMARY KEY (`id`),
   KEY `gang_name` (`gang_name`),
   CONSTRAINT `fk_gang_bounty_gang` FOREIGN KEY (`gang_name`) REFERENCES `rsg_gangs` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_gang_rivals` (
   `gang_name` varchar(50) NOT NULL,
@@ -2861,13 +2854,13 @@ CREATE TABLE IF NOT EXISTS `rsg_gang_rivals` (
   PRIMARY KEY (`gang_name`, `rival_name`),
   CONSTRAINT `fk_gang_rival_gang` FOREIGN KEY (`gang_name`) REFERENCES `rsg_gangs` (`name`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_gang_rival_other` FOREIGN KEY (`rival_name`) REFERENCES `rsg_gangs` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_gang_state` (
   `key` varchar(50) NOT NULL,
   `value` varchar(100) NOT NULL,
   PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_wellpumps` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -2876,13 +2869,13 @@ CREATE TABLE IF NOT EXISTS `rsg_wellpumps` (
     `placed_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_wellpump_migrations` (
     `source` VARCHAR(64) NOT NULL,
     `migrated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`source`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- rsg-society 3.0.0 (replaces rsg-bossmenu and rsg-gangmenu; management_funds and rsg_gang* stay so it can import them)
 -- rsg-society database schema.
@@ -2903,7 +2896,7 @@ CREATE TABLE IF NOT EXISTS `rsg_societies` (
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`name`),
   KEY `type` (`type`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_society_ranks` (
   `society` varchar(50) NOT NULL,
@@ -2912,14 +2905,14 @@ CREATE TABLE IF NOT EXISTS `rsg_society_ranks` (
   `payment_cents` bigint(20) NOT NULL DEFAULT 0,
   `is_boss` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`society`, `level`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_society_perms` (
   `society` varchar(50) NOT NULL,
   `level` int(11) NOT NULL,
   `perms` text NOT NULL,
   PRIMARY KEY (`society`, `level`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_society_members` (
   `citizenid` varchar(50) NOT NULL,
@@ -2929,7 +2922,7 @@ CREATE TABLE IF NOT EXISTS `rsg_society_members` (
   `joined_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`citizenid`),
   KEY `society` (`society`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_society_ledger` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -2943,7 +2936,7 @@ CREATE TABLE IF NOT EXISTS `rsg_society_ledger` (
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `society_id` (`society`, `id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_society_audit` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -2957,7 +2950,7 @@ CREATE TABLE IF NOT EXISTS `rsg_society_audit` (
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `society_id` (`society`, `id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_society_fines` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -2975,7 +2968,7 @@ CREATE TABLE IF NOT EXISTS `rsg_society_fines` (
   PRIMARY KEY (`id`),
   KEY `citizen_status` (`citizenid`, `status`),
   KEY `society_id` (`society`, `id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_society_locations` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -2988,20 +2981,20 @@ CREATE TABLE IF NOT EXISTS `rsg_society_locations` (
   `created_by` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `society` (`society`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_society_meta` (
   `k` varchar(60) NOT NULL,
   `v` varchar(255) NOT NULL,
   PRIMARY KEY (`k`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_crafting_recipes` (
   `citizenid` varchar(50) NOT NULL,
   `recipe` varchar(64) NOT NULL,
   `learned_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`citizenid`, `recipe`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_crafting_stations` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -3013,7 +3006,7 @@ CREATE TABLE IF NOT EXISTS `rsg_crafting_stations` (
   `ry` double NOT NULL DEFAULT 0,
   `rz` double NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_canteen_pumps` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -3024,7 +3017,7 @@ CREATE TABLE IF NOT EXISTS `rsg_canteen_pumps` (
   `added_by` varchar(50) NOT NULL DEFAULT '',
   `added_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- rsg-deliveries 3.3.0: player delivery stats, streaks and leaderboard
 CREATE TABLE IF NOT EXISTS `rsg_deliveries_stats` (
@@ -3038,7 +3031,7 @@ CREATE TABLE IF NOT EXISTS `rsg_deliveries_stats` (
   `last_delivery` int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`citizenid`),
   KEY `idx_completed` (`completed`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_fishing_journal` (
   `citizenid` VARCHAR(50) NOT NULL,
@@ -3049,7 +3042,7 @@ CREATE TABLE IF NOT EXISTS `rsg_fishing_journal` (
   `first_caught` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `last_caught` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`citizenid`, `species`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_fishing_records` (
   `species` VARCHAR(60) NOT NULL,
@@ -3058,7 +3051,7 @@ CREATE TABLE IF NOT EXISTS `rsg_fishing_records` (
   `weight` DECIMAL(8,2) NOT NULL DEFAULT 0,
   `caught_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`species`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- rsg-npcdialog
 CREATE TABLE IF NOT EXISTS `rsg_npcdialog_npcs` (
@@ -3067,7 +3060,7 @@ CREATE TABLE IF NOT EXISTS `rsg_npcdialog_npcs` (
   `updated_by` VARCHAR(50) DEFAULT NULL,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_npcdialog_progress` (
   `citizenid` VARCHAR(50) NOT NULL,
@@ -3075,7 +3068,7 @@ CREATE TABLE IF NOT EXISTS `rsg_npcdialog_progress` (
   `name` VARCHAR(160) NOT NULL,
   `value` BIGINT NOT NULL DEFAULT 0,
   PRIMARY KEY (`citizenid`, `kind`, `name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_npcdialog_quests` (
   `id` VARCHAR(50) NOT NULL,
@@ -3083,14 +3076,14 @@ CREATE TABLE IF NOT EXISTS `rsg_npcdialog_quests` (
   `updated_by` VARCHAR(50) DEFAULT NULL,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_npcdialog_quest_progress` (
   `citizenid` VARCHAR(50) NOT NULL,
   `quest_id` VARCHAR(50) NOT NULL,
   `data` TEXT NOT NULL,
   PRIMARY KEY (`citizenid`, `quest_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_contracts` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -3113,7 +3106,7 @@ CREATE TABLE IF NOT EXISTS `rsg_contracts` (
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `status` (`status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `rsg_contract_claims` (
     `id` INT NOT NULL AUTO_INCREMENT,
@@ -3125,7 +3118,7 @@ CREATE TABLE IF NOT EXISTS `rsg_contract_claims` (
     `info` LONGTEXT DEFAULT NULL,
     PRIMARY KEY (`id`),
     KEY `citizenid` (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- rsg-guarma
 CREATE TABLE IF NOT EXISTS `rsg_guarma_players` (
@@ -3134,7 +3127,7 @@ CREATE TABLE IF NOT EXISTS `rsg_guarma_players` (
     `bought` TEXT NULL,
     `rescue_at` BIGINT NOT NULL DEFAULT 0,
     PRIMARY KEY (`citizenid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- rsg-moonshine
 CREATE TABLE IF NOT EXISTS `rsg_moonshine_stills` (
@@ -3150,6 +3143,6 @@ CREATE TABLE IF NOT EXISTS `rsg_moonshine_stills` (
     `batch_left` INT DEFAULT NULL,
     `last_tick` INT DEFAULT NULL,
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;
