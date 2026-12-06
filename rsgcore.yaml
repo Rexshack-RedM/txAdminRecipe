@@ -348,14 +348,14 @@ tasks:
     dest: ./resources/[framework]/rsg-voice
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-voice
+    
+  - action: waste_time # prevent github throttling
+    seconds: 10
 
   - action: download_github
     dest: ./resources/[framework]/rsg-radio
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-radio
-
-  - action: waste_time # prevent github throttling
-    seconds: 10
 
   - action: download_github
     dest: ./resources/[framework]/rsg-auction
@@ -402,14 +402,14 @@ tasks:
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-noticeboard
     
+  - action: waste_time # prevent github throttling
+    seconds: 10
+    
   - action: download_github
     dest: ./resources/[framework]/rsg-zonenotify
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-zonenotify
-    
-  - action: waste_time # prevent github throttling
-    seconds: 10
-    
+        
   - action: download_github
     dest: ./resources/[framework]/rsg-telephone
     ref: main
@@ -455,13 +455,13 @@ tasks:
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-cinema
     
+  - action: waste_time # prevent github throttling
+    seconds: 10
+    
   - action: download_github
     dest: ./resources/[framework]/rsg-bountyhunter
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-bountyhunter
-
-  - action: waste_time # prevent github throttling
-    seconds: 10
     
   - action: download_github
     dest: ./resources/[framework]/rsg-guarma
@@ -508,14 +508,14 @@ tasks:
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-rocks
     
+  - action: waste_time # prevent github throttling
+    seconds: 10
+    
   - action: download_github
     dest: ./resources/[framework]/rsg-cards
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-cards
-    
-  - action: waste_time # prevent github throttling
-    seconds: 10
-    
+        
   - action: download_github
     dest: ./resources/[framework]/rsg-townhall
     ref: main
@@ -560,6 +560,9 @@ tasks:
     dest: ./resources/[framework]/rsg-robbery
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-robbery
+    
+  - action: waste_time # prevent github throttling
+    seconds: 10
 
   - action: download_github
     dest: ./resources/[framework]/rsg-npcdialog
@@ -592,9 +595,6 @@ tasks:
     dest: ./resources/[community]/Nt_Holdem
     ref: main
     src: https://github.com/Nubetastic/Nt_Holdem
-    
-  - action: waste_time # prevent github throttling
-    seconds: 10
     
   # Download Rexshack MapMod resources
   
