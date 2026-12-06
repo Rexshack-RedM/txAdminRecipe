@@ -388,6 +388,11 @@ tasks:
     src: https://github.com/Rexshack-RedM/rsg-roulette
     
   - action: download_github
+    dest: ./resources/[framework]/rsg-scratchcards
+    ref: main
+    src: https://github.com/Rexshack-RedM/rsg-scratchcards
+    
+  - action: download_github
     dest: ./resources/[framework]/rsg-housing
     ref: main
     src: https://github.com/Rexshack-RedM/rsg-housing

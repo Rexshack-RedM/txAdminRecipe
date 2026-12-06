@@ -258,6 +258,7 @@ When you add a resource that others depend on, `ensure` it before them. Do not i
 | rsg-cinema | Moving picture shows |
 | rsg-lottery | Daily lottery |
 | rsg-roulette | Multiplayer roulette |
+| rsg-scratchcards | Frontier Fortune scratch cards |
 | rsg-fortuneteller | Fortune teller machines |
 | rsg-cards | Collectable cigarette cards |
 | rsg-treasure | Treasure maps and metal detecting |
