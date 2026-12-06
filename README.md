@@ -259,6 +259,7 @@ When you add a resource that others depend on, `ensure` it before them. Do not i
 | rsg-lottery | Daily lottery |
 | rsg-roulette | Multiplayer roulette |
 | rsg-scratchcards | Frontier Fortune scratch cards |
+| rsg-searchprops | Search crates, barrels and trash bins for cash or items |
 | rsg-fortuneteller | Fortune teller machines |
 | rsg-cards | Collectable cigarette cards |
 | rsg-treasure | Treasure maps and metal detecting |

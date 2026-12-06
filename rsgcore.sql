@@ -3157,4 +3157,14 @@ CREATE TABLE IF NOT EXISTS `rsg_scratchcards` (
     KEY `citizen_claimed` (`citizenid`, `claimed`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- rsg-searchprops
+CREATE TABLE IF NOT EXISTS `rsg_searchprops_searched` (
+    `prop_key`    VARCHAR(100) NOT NULL,
+    `model`       VARCHAR(64)  NOT NULL,
+    `searched_by` VARCHAR(50)  NOT NULL,
+    `expires_at`  INT UNSIGNED NOT NULL,
+    PRIMARY KEY (`prop_key`),
+    INDEX `idx_expires_at` (`expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;
