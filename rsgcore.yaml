@@ -604,11 +604,6 @@ tasks:
   # Download Rexshack MapMod resources
   
   - action: download_github
-    src: https://github.com/Rexshack-RedM/rsg-mapping
-    ref: main
-    dest: ./resources/[mapmods]/rsg-mapping
-
-  - action: download_github
     src: https://github.com/Rexshack-RedM/redm-ymaps
     ref: main
     dest: ./resources/[mapmods]/redm-ymaps
