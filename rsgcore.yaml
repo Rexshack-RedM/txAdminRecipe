@@ -35,16 +35,6 @@ tasks:
     src: ./tmp/files/oxmysql.zip
     
   - action: download_github
-    dest: ./resources/[standalone]/xsound
-    ref: master
-    src: https://github.com/Xogy/xsound
-
-  - action: download_github
-    dest: ./resources/[standalone]/interact-sound 
-    ref: main
-    src: https://github.com/Rexshack-RedM/interact-sound 
-
-  - action: download_github
     dest: ./resources/[standalone]/redm-female-fix
     ref: main
     src: https://github.com/Popisek/redm-female-fix
